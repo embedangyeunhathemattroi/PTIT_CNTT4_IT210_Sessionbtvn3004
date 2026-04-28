@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+
+</head>
+<body>
+<a href="?lang=vi">VI</a>
+<a href="?lang=en">EN</a>
+<h2>Danh sách của :<span th:text="${owner}"></span></h2>
+<!--form-->
+<form th:action ="@{/todos}" th:object ="${todo}" method="post">
+    <input type="text" th:field="*{content}" placeholder="Nội dung">
+    <span th:errors="*{content}"></span>
+
+    <input type="date" th:field="*{dueDate}">
+    <span th:errors="*{dueDate}"></span>
+    <button type="submit">Thêm</button>
+</form>
+
+<hr>
+<table border ="1">
+    <tr>
+        <th>ID</th>
+        <th>Nội dung</th>
+        <th>Hạn</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="t:${todos}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.content}"></td>
+
+        <!-- hiển thị date -->
+        <td th:text="${t.dueDate}"></td>
+
+        <td>
+            <!-- sửa -->
+            <a th:href="@{'/edit/' + ${t.id}}">Sửa</a>
+
+            <!-- xóa -->
+            <a th:href="@{'/delete/' + ${t.id}}"
+               onclick="return confirm('Bạn chắc chắn xóa?')">
+                Xóa
+            </a>
+
+    </tr>
+</table>
+</body>
+</html>
